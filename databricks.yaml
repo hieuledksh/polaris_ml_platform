@@ -1,0 +1,31 @@
+bundle:
+  name: ml-platform
+
+variables:
+  env:
+    description: Deployment environment (dev, staging, prod)
+    default: dev
+  market:
+    description: Geographical market (SG, MY, VN, etc...)
+    default: sg
+  bu:
+    description: Consumer 
+    default: cg
+
+include:
+  - resources/jobs.yaml
+
+targets:
+  dev:
+    variables:
+      env: dev
+    mode: development
+
+  staging:
+    variables:
+      env: staging
+
+  prod:
+    variables:
+      env: prod
+    mode: production

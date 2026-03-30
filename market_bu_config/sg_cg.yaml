@@ -1,0 +1,36 @@
+market_id: "sg_cg"
+
+schemas:
+  raw: "raw"
+  processed_data: "processed_data"
+  ml_output: "ml_output"
+
+segmentation_params:
+  n_clusters: 5
+  random_state: 777 # lucky number :)  
+  algo: "elkan"
+
+input:
+  table: "mock_POP6_data"
+  cols:
+    - pop_id 
+    - team_id
+    - sku_id
+    - quantity 
+
+processed:
+  feature_table: "segmentation_features_table"
+  features:
+    - pop_id
+    - team_id
+    - quantity_stocks_pulled
+    - count_unique_skus
+  
+output:
+  output_table: "segmentation_output"
+  cols:
+    - pop_id
+    - team_id
+    - segment 
+
+    

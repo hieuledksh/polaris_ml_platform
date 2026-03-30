@@ -1,0 +1,25 @@
+resources:
+  jobs:
+
+    segmentation_train:
+  
+      name: "[${var.env}_${var.market}_${var.bu}] Segmentation Training"
+  
+      job_clusters:
+        - job_cluster_key: default_cluster
+          new_cluster:
+            spark_version: "15.4.x-scala2.12"
+            node_type_id: "Standard_D4s_v3"
+            num_workers: 1
+            spark_env_vars:
+                PROJECT_ROOT: ${workspace.file_path}
+      tasks:
+        - task_key: train_segmentation
+          job_cluster_key: default_cluster
+          spark_python_task:
+            python_file: ${workspace.file_path}/src/segmentation/segmentation_train_job.py
+            parameters:
+              - "--market_bu"
+              - "${var.market}_${var.bu}"
+              - "--env"
+              - "${var.env}"

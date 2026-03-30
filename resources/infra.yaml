@@ -1,0 +1,16 @@
+resources:
+  schemas:
+    raw_data:
+      name: raw
+      catalog_name: ${var.env}_${var.market}_${var.bu}  
+      comment: "Raw data from any general or market specific sources."
+
+    processed_data:
+      name: processed_data
+      catalog_name: ${var.env}_${var.market}_${var.bu}
+      comment: "Processed data ready to be used as ML inputs."
+
+    ml_output:
+      name: ml_output
+      catalog_name: ${var.env}_${var.market}_${var.bu}
+      comment: "Storage for ML outputs."
