@@ -16,11 +16,6 @@ include:
   - resources/jobs.yaml
 
 targets:
-  dev:
-    variables:
-      env: dev
-    mode: development
-
   staging:
     variables:
       env: staging

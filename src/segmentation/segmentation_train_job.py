@@ -17,7 +17,7 @@ def main():
 
     # 2. get market/bu specific configuration
     config = load_market_config(args.market_bu)
-    config['catalog'] = f"{args.env}_{args.market_bu}"
+    config['catalog'] = f"polaris_{args.env}_{args.market_bu}"
 
     # 3. execute market/bu specific strategy
     strategy = get_strategy("segmentation", args.market_bu, config)
